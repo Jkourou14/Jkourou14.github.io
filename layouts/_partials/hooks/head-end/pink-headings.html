@@ -20,4 +20,20 @@
   .prose blockquote p { margin: 0 !important; }
   .prose blockquote p::before, .prose blockquote p::after { content: none !important; }
 </style>
+{{/* A post can set `quote_style: pistache-pink` in its front matter:
+     its highlight boxes then alternate faint pistachio and faint pink instead of lavender. */}}
+{{ if eq .Params.quote_style "pistache-pink" }}
+<style>
+  .prose blockquote:nth-of-type(odd) {
+    background: #EEF5E1 !important;
+    border-left-color: #93C572 !important;
+    color: #3F5A2E !important;
+  }
+  .prose blockquote:nth-of-type(even) {
+    background: #FDE8F1 !important;
+    border-left-color: #F067D4 !important;
+    color: #7A2357 !important;
+  }
+</style>
+{{ end }}
 {{ end }}
