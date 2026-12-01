@@ -36,4 +36,25 @@
   }
 </style>
 {{ end }}
+{{/* `quote_style: pink` = every highlight box light pink. */}}
+{{ if eq .Params.quote_style "pink" }}
+<style>
+  .prose blockquote {
+    background: #FDE8F1 !important;
+    border-left-color: #F067D4 !important;
+    color: #7A2357 !important;
+  }
+</style>
+{{ end }}
+{{/* `table_style: pink` = tables with a faint pink header, soft pink stripes and pink borders. */}}
+{{ if eq .Params.table_style "pink" }}
+<style>
+  .prose table { border-collapse: separate !important; border-spacing: 0; border: 1px solid #F3C6DD; border-radius: 12px; overflow: hidden; }
+  .prose thead th { background: #F9D5E5 !important; color: #7A2357 !important; }
+  .prose th, .prose td { padding: 0.6em 0.9em !important; border-bottom: 1px solid #F3C6DD !important; }
+  .prose tbody tr:nth-child(odd) td { background: #FFF5F9 !important; }
+  .prose tbody tr:nth-child(even) td { background: #FDEAF2 !important; }
+  .prose tbody tr:last-child td { border-bottom: none !important; }
+</style>
+{{ end }}
 {{ end }}
